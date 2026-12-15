@@ -10,7 +10,7 @@
   var id = (new URLSearchParams(location.search).get('p') || DEFECTO);
   var p = T.prod(id) || T.prod(DEFECTO);
   var CATS = { BOTAS: 'Botas', BORCEGOS: 'Borcegos', SANDALIAS: 'Sandalias', OJOTAS: 'Ojotas', TEXANAS: 'Texanas', SUECOS: 'Suecos', ACCESORIOS: 'Accesorios' };
-  var CALCE = { '9096753971413': 'CALCE: Calce fiel al talle. Si estás entre dos talles, elegí el más grande.' };   /* [OBSERVADO: captura-cliente 3.5]: la tienda solo publica el calce de la Firenze */
+  var CALCE = { '9096753971413': 'CALCE: Calza chico. Te recomendamos pedir un talle más del que usás habitualmente.' };   /* [OBSERVADO: laracasa.com/products/bota-firenze, 2026-12-15: 'Calza chico' y horma chica; antes decía 'fiel al talle', captura-cliente 3.5]: la tienda solo publica el calce de la Firenze */
   var FIRENZE_DET = 'Altura de taco: 11 cm. Altura de caña: 40 cm. Material: cuero vacuno, forrería sintética. Cuidados: paño, jabón neutro y crema para cuero.';
   var talleSel = null;
 

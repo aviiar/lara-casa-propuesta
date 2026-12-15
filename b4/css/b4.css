@@ -368,6 +368,7 @@ main.sin-portada { padding-top: calc(var(--anuncio-alto) + var(--cab-alto)); }
 .pie__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; max-width: var(--max); margin-inline: auto; padding: 0 var(--pad); border-top: 1px solid var(--banda); }
 .pie__legal ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .pie__legal a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.pie__legal > summary { display: none; }   /* b4 (2026-12-15): los legales quedan siempre abiertos y a la vista, también en celular (el Botón de arrepentimiento tiene que verse sin abrir nada: Disposición 954/2025) */
 .nw { white-space: nowrap; }   /* un teléfono no se parte en dos renglones */
 .pie__fin { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
 .pie__logo { display: block; width: 96px; }
@@ -379,9 +380,9 @@ main.sin-portada { padding-top: calc(var(--anuncio-alto) + var(--cab-alto)); }
 .pie__notas summary::after { content: "+"; }
 .pie__notas[open] summary::after { content: "\2212"; }
 .pie__ley { padding: 4px 0 16px; color: var(--suave); text-transform: none; letter-spacing: .01em; line-height: 1.5; }
-@media (max-width: 899px) {   /* celular: los legales también van en acordeón y el cierre queda corto, para que el pie no se estire */
+@media (max-width: 899px) {   /* celular: los legales van a la vista (no en acordeón) y el cierre queda corto, para que el pie no se estire */
   .pie__legal { flex: 1 0 100%; }
-  .pie__legal ul { display: block; padding-bottom: 8px; }
+  .pie__legal ul { padding: 8px 0; }
   .pie__fin { gap: 0 12px; padding: 4px 0 8px; }
   .pie__aviso { flex: 1 0 100%; order: 3; font-weight: 400; color: var(--suave); }
 }
