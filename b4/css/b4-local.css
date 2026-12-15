@@ -1,0 +1,23 @@
+/* Local (b4, 2026-12-15, pedido de Nacho: "pantalla blanca y en negrita el local con mapa").
+   Fondo blanco, el nombre del local grande en Anton, los datos del local y el mapa en grises.
+   En celular: nombre, datos y mapa, en ese orden. En compu: mapa a la izquierda y datos a la derecha. */
+.loc { max-width: var(--max); margin-inline: auto; padding-bottom: clamp(56px, 8vw, 120px); }
+.loc__t { display: grid; padding: clamp(4px, 1.5vw, 16px) var(--pad) clamp(28px, 4vw, 56px); font-size: clamp(3.5rem, 1rem + 9vw, 10rem); line-height: .88; }
+.loc__grid { display: grid; gap: clamp(32px, 4vw, 64px); padding: 0 var(--pad); }
+.loc__info { display: grid; align-content: start; gap: 32px; font-style: normal; }
+.loc__dl { display: grid; gap: 24px; }
+.loc__dl dt { font-size: .875rem; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); color: var(--suave); }
+.loc__dl dd { margin: 6px 0 0; font-size: 1.125rem; line-height: 1.5; }
+.loc__dl a { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.loc__ir { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 32px; background: var(--tinta); color: #fff; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); text-decoration: none; }
+.loc__ir:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+@media (hover: hover) { .loc__ir:hover { background: #000; } .loc__dl a:hover { color: var(--suave); } }
+.loc__mapa { position: relative; aspect-ratio: 4 / 5; margin: 0; background: #EDEDED; border: 1px solid var(--linea); }
+.loc__mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }   /* mapa en grises, como el resto de la marca */
+@media (min-width: 600px) { .loc__mapa { aspect-ratio: 4 / 3; } }
+@media (min-width: 900px) {
+  .loc__grid { grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr); align-items: start; }
+  .loc__mapa { grid-column: 1; grid-row: 1; aspect-ratio: auto; height: clamp(420px, 62vh, 680px); }
+  .loc__info { grid-column: 2; grid-row: 1; padding-top: 4px; }
+}
+.loc__mapa:focus-within { outline: 2px solid var(--tinta); outline-offset: 3px; }   /* el foco entra a los controles del mapa de Google: el recuadro avisa que se está ahí */

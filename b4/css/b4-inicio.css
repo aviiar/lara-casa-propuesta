@@ -1,0 +1,121 @@
+/* Lara Casa · propuesta b3 "Pasarela al límite": la home (solo index.html).
+   Base estática completa y legible (sin movimiento y en navegadores sin animation-timeline) + un bloque de movimiento al final.
+   Todo el movimiento es de scroll (animation-timeline), solo transform / translate / scale / opacity / clip-path, dentro de
+   @supports (animation-timeline: view()) y @media (prefers-reduced-motion: no-preference). Nada se mueve solo. */
+
+main.inicio { padding-top: var(--anuncio-alto); }
+:root { --P: calc(100vh - var(--anuncio-alto)); }   /* alto de la portada */
+@supports (height: 100svh) { :root { --P: calc(100svh - var(--anuncio-alto)); } }
+
+/* ---------- Portada: alto de 100 svh menos la barra. Móvil: una sola foto vertical (#4). Escritorio: #3 a la izquierda y #4 a la derecha.
+   La marca gigante va sobre el rojo del sillón (nunca sobre las botas blancas ni la piel). ---------- */
+.pinta { position: relative; }
+.portada { position: relative; display: grid; height: calc(100vh - var(--anuncio-alto)); height: calc(100svh - var(--anuncio-alto)); min-height: 300px; background: #1a1a1a; overflow: hidden; overflow: clip; color: #fff; }   /* b4: 300 (era 420): en un celular acostado "Ver la tienda" quedaba fuera de la pantalla */
+.portada__fotos { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.pf { position: relative; min-width: 0; overflow: hidden; overflow: clip; }
+.pf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transform-origin: 50% 25%; }
+.pf--izq { display: none; }
+@media (min-width: 700px) {
+  .portada__fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf--der { order: 2; } .pf--izq { display: block; order: 1; }
+  .pf img { object-position: 50% 35%; transform-origin: 50% 35%; }
+}
+/* Velo oscuro solo detrás de la cabecera (degradé de arriba hacia abajo, para los enlaces blancos) y otro abajo (para el enlace) */
+.portada::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: 1; background: linear-gradient(rgba(0, 0, 0, .66), rgba(0, 0, 0, .38) 55%, rgba(0, 0, 0, 0)); pointer-events: none; }
+.portada::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .78)); pointer-events: none; }
+.portada__marca { --dx: 0px; --dy: calc(var(--cab-alto) / 2 - .25 * var(--P)); --s: .3; position: absolute; left: 0; right: 0; top: 25%; z-index: 1; display: grid; place-items: center; padding: 0 var(--pad); margin: 0; font-size: 1rem; line-height: 1; transform: translateY(-50%); pointer-events: none; }
+.portada__marca img { width: min(86vw, 1400px); height: auto; filter: drop-shadow(0 2px 24px rgba(0, 0, 0, .35)); }
+/* Escritorio: el sillón rojo ocupa del 29 al 44 % del alto de la foto: el centro del logo va a .35 del alto de la portada + 1,1 vw */
+@media (min-width: 700px) { .portada__marca { left: 50%; top: calc(.24 * (100vh - var(--anuncio-alto)) + 1.1vw); top: calc(.24 * (100svh - var(--anuncio-alto)) + 1.1vw); } .portada__marca img { width: min(34vw, 800px); } .portada__marca { --dx: -25vw; --dy: calc(var(--cab-alto) / 2 - (.24 * var(--P) + 1.1vw)); } }
+@media (min-width: 700px) and (max-aspect-ratio: 4/3) { .portada__marca { top: 26%; --dy: calc(var(--cab-alto) / 2 - .26 * var(--P)); } }
+@media (min-width: 1440px) { .portada__marca { --s: .26; } }
+@media (min-width: 1920px) { .portada__marca { --s: .2; } }
+.portada__ir { position: absolute; right: var(--pad); bottom: 12px; z-index: 2; font-size: 1rem; }
+.portada__ir a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; padding: 0 4px; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; color: #fff; }
+.portada__ir a:focus-visible { outline-color: #fff; }
+@media (hover: hover) { .portada__ir a:hover { color: #fff; text-decoration-thickness: 3px; } }
+
+/* ---------- Franja tipográfica: Anton enorme, blanco sobre el rojo de la marca (#9E1B16, 8,01:1). Decorativa: el texto real está en el sr-only ---------- */
+.franja { overflow: hidden; overflow: clip; padding: clamp(12px, 2vw, 32px) 0; background: #9E1B16; color: #fff; }
+.franja__l { display: block; width: max-content; font: 400 clamp(4.5rem, 15vw, 16rem)/.98 var(--titulos); text-transform: uppercase; white-space: nowrap; }
+.franja__l--b { color: transparent; -webkit-text-stroke: 2px #fff; transform: translateX(-20%); }
+
+/* ---------- Mujer: tres celdas altas, 4 px entre ellas ---------- */
+.bloque { max-width: var(--max); margin-inline: auto; }
+.bloque__cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 var(--pad) clamp(16px, 2vw, 28px); }
+.bloque__ns { padding: 16px var(--pad); }
+.celdas { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--suave) transparent; padding-bottom: 4px; }
+.celdas .celda { flex: 0 0 66%; scroll-snap-align: start; }
+@media (min-width: 700px) { .celdas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; } }
+
+/* ---------- Hombre (b4, 2026-12-15, pedido de Nacho): igual que Mujer, tres celdas con la card de producto. El díptico de texanas y el bloque editorial de Hombre se sacaron ---------- */
+.bloque__cab .ver, .carril__cab .ver { flex: none; white-space: nowrap; }   /* "Ver todo" no se parte al lado de un título de dos líneas (Best sellers en el celular) */
+.bloque + .bloque, .franja + .bloque { margin-top: clamp(64px, 9vw, 140px); }   /* el texto "Botas, borcegos y sandalias" que iba después de la franja se sacó el 2026-12-15 */
+
+/* ---------- Fila de borcegos: carrusel nativo (con movimiento queda fijada y se desliza con el scroll) ---------- */
+.carril { --cw: clamp(220px, 62vw, 300px); max-width: var(--max); margin-inline: auto; padding-top: clamp(48px, 7vw, 100px); margin-bottom: clamp(48px, 5vw, 80px); }
+@media (min-width: 700px) { .carril { --cw: clamp(220px, min(30vw, (100vh - 240px) * .75), 440px); } }
+@supports (height: 100svh) { @media (min-width: 700px) { .carril { --cw: clamp(220px, min(30vw, (100svh - 240px) * .75), 440px); } } }
+.carril__cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 var(--pad) clamp(16px, 2vw, 28px); }
+.carril .carril__riel { display: flex; grid-template-columns: none; overflow-x: auto; padding: 0 4px 4px; }
+.carril .carril__riel .celda { flex: 0 0 var(--cw); scroll-snap-align: start; }
+@media (min-width: 900px) { .carril .carril__riel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding: 0; } }   /* b4: sin la fila fijada (movimiento reducido o pantalla baja), en compu van las 6 en dos filas de 3 como Mujer y Hombre: sin cards cortadas en el borde */
+
+/* Cómo comprar y el cierre de desfile (foto sobre negro y logo gigante) se sacaron el 2026-12-15, pedido de Nacho */
+
+/* =====================================================================================================
+   MOVIMIENTO (b3; en b4, el 2026-12-15, a la mitad de velocidad por pedido de Nacho, y después todo al ritmo de la portada: unos 20 a 25 px de movimiento por cada 100 de scroll). Solo con soporte de animation-timeline y sin prefers-reduced-motion: reduce.
+   Fuera de este bloque la página es estática y completa. Las secciones fijadas son `position: sticky` dentro de un contenedor alto:
+   el scroll sigue siendo el del navegador.
+   ===================================================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* --- 1. Portada fijada: 3,4 alturas (b3: 2,2; el tramo fijo pasa de 1,2 a 2,4 pantallas); las dos fotos se separan a distinta velocidad, el logo se achica y desaparece --- */
+    .pinta { view-timeline: --pin block; height: calc(3.4 * (100vh - var(--anuncio-alto))); height: calc(3.4 * (100svh - var(--anuncio-alto))); }
+    .pinta > .portada { position: sticky; top: var(--anuncio-alto); }
+    .pinta .centinela { bottom: calc(100vh - var(--anuncio-alto)); bottom: calc(100svh - var(--anuncio-alto)); }
+    @keyframes p-izq { from { transform: scale(1); } to { transform: scale(1.3) translateY(-6%); } }
+    @keyframes p-der { from { transform: scale(1); } to { transform: scale(1.3) translateY(-14%); } }
+    @keyframes p-zoom { from { transform: scale(1.3); } to { transform: scale(1); } }
+    /* El logo gigante viaja y se achica hasta el lugar del logo de la cabecera, y se apaga justo cuando éste aparece */
+    @keyframes p-logo { 0% { translate: 0 0; scale: 1; opacity: 1; } 92% { opacity: 1; } 100% { translate: var(--dx) var(--dy); scale: var(--s); opacity: 0; } }
+    .pf--der img { animation: p-zoom linear both; animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+    .portada__marca img { animation: p-logo linear both; animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+    @media (min-width: 700px) {
+      .pf--der img { animation-name: p-der; }
+      .pf--izq img { animation: p-izq linear both; animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+    }
+
+    /* --- 2. Franja: dos líneas que se deslizan en sentido contrario según el scroll --- */
+    .franja { view-timeline: --fr block; }
+    /* b4 (2026-12-15, pedido de Nacho: "esta transición es muy rápida, mantener la velocidad de la primera parte en toda la landing"): el recorrido va en vh y vw para que
+       el texto se deslice unos 21 px por cada 100 de scroll en cualquier pantalla, como el logo y las fotos de la portada (con 5em iba a 95 px por cada 100 en la notebook) */
+    @keyframes fr-a { from { transform: translateX(0); } to { transform: translateX(calc(-21vh - 6vw)); } }
+    @keyframes fr-b { from { transform: translateX(calc(-21vh - 6vw)); } to { transform: translateX(0); } }
+    .franja__l--a { animation: fr-a linear both; animation-timeline: --fr; animation-range: cover 0% cover 100%; }
+    .franja__l--b { animation: fr-b linear both; animation-timeline: --fr; animation-range: cover 0% cover 100%; }
+
+    /* --- 3. Mujer: revelado de abajo hacia arriba, escalonado, y la pieza se mueve dentro de su marco --- */
+    @keyframes revela { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @media (min-width: 700px) {
+      .bloque .celda { view-timeline: --c block; animation: revela linear both; animation-timeline: --c; animation-range: entry 0% entry 100%; }
+      .bloque .celda:nth-child(2) { animation-range: entry 15% entry 100%; }
+      .bloque .celda:nth-child(3) { animation-range: entry 30% entry 100%; }
+    }
+    /* b4: en la home la entrada de las cards de Mujer y Hombre va al doble de tiempo que en el listado, al ritmo calmo de la portada */
+    .bloque .celda.ent .pieza__media { animation-duration: .6s; animation-delay: calc(var(--k, 0) * 120ms); }
+    .bloque .celda.ent .pieza__img, .bloque .celda.ent .pieza__piso { animation-duration: .84s; animation-delay: calc(var(--k, 0) * 120ms); }
+    .bloque .celda.ent .pieza__pie { animation-duration: .44s; animation-delay: calc(var(--k, 0) * 120ms + 160ms); }
+
+    /* --- 6. Fila de borcegos: sección fijada, la fila se desliza en horizontal mientras se baja --- */
+    @supports (width: 1cqw) { @media (min-height: 540px) {   /* b4: con menos de 540 px de alto (celular acostado) la card no entra fijada: queda como carrusel común */
+      .carril { view-timeline: --fl block; view-timeline-inset: 0px; /* sin esto toma el scroll-padding-top de html y la fila arranca a moverse 116 px antes de quedar fija (la primera card se veía cortada) */ max-width: none; padding-top: 0; margin-bottom: clamp(48px, 5vw, 80px); /* aire antes del pie, que antes daba Cómo comprar */ height: calc(100vh + 4 * (6 * var(--cw) + 2 * var(--pad) + 28px - 100vw)); height: calc(100svh + 4 * (6 * var(--cw) + 2 * var(--pad) + 28px - 100vw)); }   /* b4: 4 veces el recorrido en scroll (era 2): la fila se desliza unos 25 px por cada 100, al ritmo de la portada */
+      .carril__pin { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: var(--tope-alto); overflow: hidden; overflow: clip; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; }
+      .carril__cab { max-width: var(--max); width: 100%; margin-inline: auto; }
+      .carril .carril__riel { display: flex; width: max-content; overflow: visible; scroll-snap-type: none; padding: 0 var(--pad); animation: riel linear both; animation-timeline: --fl; animation-range: contain 0% contain 100%; }
+      @keyframes riel { from { transform: translateX(0); } to { transform: translateX(calc(100cqw - 100%)); } }
+    } }
+
+  }
+}

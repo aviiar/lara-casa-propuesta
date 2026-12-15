@@ -1,0 +1,19 @@
+/* Lara Casa · propuesta b2: el carrito en página (solo carrito.html). La misma información que el panel. */
+.carp { max-width: 1200px; margin-inline: auto; padding: 16px var(--pad) clamp(48px, 7vw, 96px); }
+.carp__t { margin: 0 0 8px; font-size: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); }
+.carp__in { display: grid; gap: 24px; }
+.carp__lista { border-top: 1px solid var(--banda); text-transform: uppercase; letter-spacing: var(--esp); }
+.carp__lista .fila:first-child { border-top: 0; }
+.carp__res { text-transform: uppercase; letter-spacing: var(--esp); }
+.carp__res .carr__sub { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 8px; }
+.carp__res .carr__imp { font-size: 1.5rem; font-weight: 500; }
+.carp__res .carr__nota, .carp__res .carr__pago { text-transform: none; letter-spacing: .02em; color: var(--suave); }
+.carp__vacio { display: grid; justify-items: center; gap: 16px; padding: clamp(48px, 8vw, 120px) 0; text-align: center; }
+.carp__vacio .boton { width: auto; min-width: 240px; }
+.carp .mira { padding-top: 48px; }
+@media (min-width: 900px) { .carp__in { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 56px; align-items: start; } .carp__res { position: sticky; top: calc(var(--anuncio-alto) + var(--cab-alto) + 24px); } }
+.carp__res .carr__envio, .carp__res .carr__dato, .carp__res .carr__cuotas { margin: 0; padding-bottom: 4px; }
+.carp__res .cta { margin-top: 8px; }
+.carp__res .carr__pago { padding-top: 10px; text-align: center; }
+.carp .miga { padding-inline: 0; }   /* .carp ya tiene el margen lateral */
+.carp__res .carr__cuotas { color: var(--suave); text-transform: none; letter-spacing: .02em; }   /* igual que en el panel */

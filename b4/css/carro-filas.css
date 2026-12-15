@@ -1,0 +1,34 @@
+/* Lara Casa · propuesta b2: filas del carrito (panel y página), botón principal y cantidad */
+/* Botón negro a todo el ancho */
+.cta { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px 24px; background: var(--tinta); color: var(--fondo); font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); text-decoration: none; text-align: center; border: 1px solid var(--tinta); }
+.cta:focus-visible { color: var(--fondo); }
+.cta--solo { display: inline-flex; min-width: 240px; }
+
+/* Cantidad: − 1 + (44 px o más) */
+.pild { display: inline-flex; align-items: center; margin-top: 12px; border: 1px solid var(--suave); overflow: hidden; overflow: clip; }
+.pild__b { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 1.125rem; letter-spacing: 0; }
+.pild__b[aria-disabled="true"] { color: var(--suave); cursor: default; }
+.pild__n { min-width: 44px; text-align: center; letter-spacing: 0; }
+
+/* Fila de pieza: foto en celda gris, nombre, talle, precio, cantidad y quitar */
+.fila { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 16px; align-items: start; padding: 20px 0; }
+.fila + .fila { border-top: 1px solid var(--banda); }
+.fila__foto { display: block; width: 96px; aspect-ratio: 4 / 5; background: linear-gradient(#E6E6E6, #F7F7F7); isolation: isolate; }
+.fila__foto img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.03); }
+.fila__info { display: grid; justify-items: start; align-content: start; gap: 2px; min-width: 0; }
+.fila__et { display: flex; align-items: center; gap: 10px; min-height: 1.5em; color: var(--suave); font-size: .875rem; }
+.fila__et [data-i] { display: none; }
+.fila__ag { color: var(--tinta); font-weight: 500; }
+.fila__nom { font-weight: 500; font-size: .875rem; letter-spacing: var(--esp); text-decoration: none; overflow-wrap: anywhere; }
+.fila__precio { font-weight: 400; font-size: .875rem; letter-spacing: .02em; white-space: nowrap; }
+.fila__talle { display: flex; align-items: center; gap: 8px; color: var(--suave); }
+.fila__o { display: none; }
+.fila:has([data-p][aria-disabled="true"]) .fila__talle::after { content: "· todo el stock"; }
+.fila__q { text-transform: uppercase; letter-spacing: var(--esp); font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin-top: 4px; font-size: .875rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+@media (min-width: 480px) { .fila__precio { position: absolute; top: 20px; right: 0; } }
+@media (hover: hover) {
+  .cta:hover { background: #000; color: var(--fondo); }
+  .fila__nom:hover { color: inherit; }
+  .fila__q:hover { text-decoration-thickness: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) { .pild__b, .fila__nom, .fila__q { transition: color .3s ease; } }

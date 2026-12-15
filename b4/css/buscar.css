@@ -1,0 +1,44 @@
+/* Lara Casa · propuesta b2 (Pasarela, tienda completa) */
+.hoja.hoja--buscar { inset: 0 0 auto 0; width: 100%; height: auto; max-height: 80vh; max-height: 80dvh; padding: 8px var(--pad) 0; overflow: hidden; }
+.hoja--buscar[open] { display: flex; flex-direction: column; }
+.hoja--buscar .hoja__cab, .hoja--buscar .buscar, .busca__in { width: 100%; max-width: 1200px; margin-inline: auto; flex: none; }
+.hoja--buscar .buscar { gap: 0 16px; padding: 0 0 16px; border-bottom: 1px solid var(--linea); }
+.hoja--buscar .buscar__campo { min-height: 64px; font-size: clamp(1.25rem, .9rem + 2.6vw, 3rem); font-weight: 400; }
+.hoja--buscar .buscar__ir { align-self: center; }
+/* El foco del campo es una línea más gruesa, no una caja */
+.hoja--buscar .buscar__campo:focus-visible { outline: 2px solid transparent; box-shadow: 0 2px 0 var(--tinta); }   /* el contorno transparente se ve en modo de alto contraste */
+.buscar__campo::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+@media (max-height: 500px) { .hoja--buscar .buscar__campo { min-height: 48px; font-size: 1.25rem; } .hoja--buscar .buscar { padding-bottom: 8px; } }
+@media (min-width: 700px) { .hoja--buscar .buscar { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* Resultados: la zona de abajo tiene su propio scroll; el campo queda siempre a la vista */
+.busca { flex: 1 1 auto; min-height: 0; margin: 0 calc(var(--pad) * -1); padding: 8px var(--pad) 24px; overflow-y: auto; overscroll-behavior: contain; }
+.busca__filas { display: grid; gap: 0 clamp(24px, 5vw, 64px); }
+@media (min-width: 700px) { .busca__filas { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; } }
+/* MP-12 y DC-07 */
+.busca__fila { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; min-height: 96px; margin: 0 -4px; padding: 6px 4px; text-decoration: none; }
+.hoja--buscar .buscar__ir, .busca__ver { margin-inline-start: -4px; }
+@media (min-width: 700px) { .hoja--buscar .buscar__ir { margin-inline-start: 0; margin-inline-end: -4px; } }
+@media (hover: hover) { .busca__fila:hover { color: inherit; } }
+.busca__foto { display: block; width: 56px; aspect-ratio: 1 / 1; background: var(--banda); }
+.busca__foto img { width: 100%; height: 100%; object-fit: cover; }
+.busca__txt { display: grid; gap: 2px; }
+.busca__nom { overflow-wrap: anywhere; }
+.busca__precio s { color: var(--suave); }
+.busca__fila[aria-selected="true"] .busca__nom { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+@media (hover: hover) { .busca__fila:hover .busca__nom { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; } }
+.busca__fila[aria-selected="true"], .busca__ver[aria-selected="true"] { outline: 2px solid var(--foco); outline-offset: -2px; }
+.busca__ver { margin-top: 8px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .45em; }
+
+/* Sin texto y sin resultados: las colecciones */
+.busca__no { padding: 16px 0 8px; font-size: clamp(1.125rem, 1rem + 1vw, 1.75rem); overflow-wrap: anywhere; }
+.busca__tit { padding: 16px 0 4px; font-size: .875rem; font-weight: 400; color: var(--suave); text-transform: uppercase; letter-spacing: var(--esp); }
+.busca__cols { display: flex; flex-wrap: wrap; gap: 0 clamp(20px, 3vw, 40px); }
+.busca__col { display: flex; align-items: center; min-height: 56px; font-size: clamp(1.25rem, 1rem + 1.8vw, 2.25rem); text-decoration: none; }
+@media (hover: hover) { .busca__col:hover { color: var(--suave); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hoja.hoja--buscar[open] { animation-name: buscar-baja; }
+  /* el fundido termina al 40 %: la cabecera no queda traslúcida debajo del campo mientras baja */
+  @keyframes buscar-baja { from { transform: translateY(-32px); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+}

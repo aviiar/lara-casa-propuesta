@@ -1,0 +1,51 @@
+/* Lara Casa · propuesta b3: nosotros (solo nosotros.html). Base estática completa; el movimiento va al final, de scroll y solo con soporte
+   de animation-timeline y sin prefers-reduced-motion: reduce. */
+main.nos { padding-top: var(--anuncio-alto); }
+.pinta { position: relative; }
+.nos__hero { position: relative; height: calc(100vh - var(--anuncio-alto)); height: calc(100svh - var(--anuncio-alto)); min-height: 300px; background: #1a1a1a; overflow: hidden; overflow: clip; }
+.nos__foto { position: absolute; inset: 0; }
+.nos__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform-origin: 50% 30%; }
+/* Velo solo detrás de la cabecera (degradé de arriba hacia abajo, para los enlaces blancos) y otro abajo (para el título) */
+.nos__hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: 1; background: linear-gradient(rgba(0, 0, 0, .66), rgba(0, 0, 0, .38) 55%, rgba(0, 0, 0, 0)); pointer-events: none; }
+.nos__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .45)); pointer-events: none; }
+.nos__t { position: absolute; left: 0; right: 0; bottom: 6%; z-index: 1; margin: 0; padding: 0 var(--pad); font: 400 clamp(4.5rem, 1rem + 17vw, 17rem)/.9 var(--titulos); text-align: center; text-transform: uppercase; color: rgba(255, 255, 255, .86); }
+/* La banda toma el rojo de la cartera de las fotos del tríptico; texto blanco (8,01:1). El párrafo es grande (24 px o más: objetivo 3:1) */
+.nos__banda { display: grid; justify-items: center; gap: 32px; padding: clamp(72px, 10vw, 160px) var(--pad); background: #9E1B16; color: #fff; text-align: center; }
+.nos__banda img { width: min(60vw, 460px); height: auto; }
+.nos__banda p { max-width: 30ch; font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); line-height: 1.22; }
+.nos__trip { max-width: var(--max); margin-inline: auto; }
+@media (min-width: 760px) { .nos__trip { margin-bottom: clamp(48px, 5vw, 80px); } }   /* aire antes del pie: Nosotros termina en las tres fotos (la foto final se sacó el 2026-12-15, pedido de Nacho) */
+.trip__riel { display: grid; }
+.nos__trip figure { position: relative; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; background: #2A2A2A; }
+.nos__trip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 760px) { .trip__riel { grid-template-columns: repeat(3, minmax(0, 1fr)); } .nos__trip figure { aspect-ratio: 3 / 4.2; } }
+
+/* =====================================================================================================
+   MOVIMIENTO (b3): de scroll, solo transform / translate / scale / opacity.
+   ===================================================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Portada fijada: el título NOSOTROS queda quieto y la foto hace zoom hacia afuera */
+    .pinta { view-timeline: --pin block; height: calc(2 * (100vh - var(--anuncio-alto))); height: calc(2 * (100svh - var(--anuncio-alto))); }
+    .pinta > .nos__hero { position: sticky; top: var(--anuncio-alto); }
+    .pinta .centinela { bottom: calc(100vh - var(--anuncio-alto)); bottom: calc(100svh - var(--anuncio-alto)); }
+    @keyframes n-zoom { from { transform: scale(1.45); } to { transform: scale(1); } }
+    .nos__foto img { animation: n-zoom linear both; animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+
+    /* Párrafo de marca: se enciende palabra por palabra. El mínimo (.62 sobre el rojo, texto grande) da 3,9:1 */
+    .nos__banda { view-timeline: --marca block; }
+    @keyframes enciende { from { opacity: .62; } to { opacity: 1; } }
+    .nos__p .w { animation: enciende linear both; animation-timeline: --marca;
+      animation-range: calc(12% + var(--i) * 34% / var(--n)) calc(12% + var(--i) * 34% / var(--n) + 14%); }
+
+    /* Tríptico: tira horizontal fijada */
+    @supports (width: 1cqw) {
+      .nos__trip { view-timeline: --tr block; view-timeline-inset: 0px; /* igual que la fila de la home: que arranque cuando la tira queda fija */ max-width: none; height: calc(100vh + 2 * clamp(240px, 84vw, 560px)); height: calc(100svh + 2 * clamp(240px, 84vw, 560px)); }
+      .trip__pin { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: var(--tope-alto); overflow: hidden; overflow: clip; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+      .trip__riel { display: flex; gap: 4px; width: max-content; padding: 0 4px; animation: tira linear both; animation-timeline: --tr; animation-range: contain 0% contain 100%; }
+      .nos__trip figure { flex: none; width: clamp(240px, 84vw, 560px); aspect-ratio: 4 / 5; max-height: calc(100vh - var(--tope-alto) - 24px); max-height: calc(100svh - var(--tope-alto) - 24px); }
+      @media (max-width: 759px) { .nos__trip figure { aspect-ratio: 9 / 16; } }   /* en el celular, fotos más altas: la tira llena la pantalla */
+      @keyframes tira { from { transform: translateX(24cqw); } to { transform: translateX(calc(100cqw - 100% - 4cqw)); } }
+    }
+  }
+}

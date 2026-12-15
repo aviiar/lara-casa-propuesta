@@ -1,0 +1,71 @@
+/* Lara Casa · propuesta b2: el listado (solo coleccion.html). Miga, título chico, FILTRO a la derecha, grilla de cuatro (dos en móvil), "Ver más" de 12 en 12 y la hoja del filtro. */
+.col { max-width: var(--max); margin-inline: auto; padding: 8px 0 clamp(48px, 6vw, 96px); }
+.col__n { color: var(--suave); font-size: .875rem; line-height: 1.5; text-transform: none; letter-spacing: .02em; }
+.col__filtro { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-right: -8px; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); font-size: .875rem; }
+.col__lista { padding: 0 4px; }
+.col__mas { display: grid; justify-items: center; gap: 8px; padding: 40px var(--pad) 0; text-align: center; }
+.col__mas .boton { width: auto; min-width: 220px; }
+.col__vacio { display: grid; justify-items: center; gap: 16px; padding: clamp(56px, 10vw, 140px) var(--pad); text-align: center; }
+.col__vacio .boton { width: auto; min-width: 220px; }
+.col__mira { padding: clamp(48px, 7vw, 96px) 4px 0; }
+.col__mira .mira__t { padding-inline: var(--pad); }
+/* Hoja del filtro (desde la derecha en pantallas anchas, desde abajo en el celular) */
+.filtro { display: none; flex-direction: column; padding: 0; }
+.filtro[open] { display: flex; }
+.filtro__cab { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px var(--pad); border-bottom: 1px solid var(--banda); }
+.filtro__cab h2 { font-size: .875rem; font-weight: 500; }
+.filtro__cuerpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px var(--pad) 16px; }
+.filtro fieldset, .filtro__g { border: 0; padding: 16px 0 8px; min-width: 0; }
+.filtro legend, .filtro__r { padding: 0 0 8px; font-weight: 500; }
+.filtro__op { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtro__orden { display: grid; }
+.filtro__orden label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; text-transform: none; letter-spacing: .02em; font-size: 1rem; }
+.filtro__orden input { width: 20px; height: 20px; margin: 0; accent-color: #000; }
+.filtro__pie { flex: none; display: grid; gap: 8px; padding: 12px var(--pad) 16px; border-top: 1px solid var(--banda); background: var(--fondo); }
+.filtro__borrar { justify-self: center; display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 1px; }
+.filtro .talle[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+.filtro .talle { text-transform: none; }
+
+/* ---------- b3: título grande que se achica hasta la barra fija con FILTRO ---------- */
+.col { padding-top: 0; }
+.col__t { margin: 0; font-size: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); }
+.col__hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0 24px; padding: 0 var(--pad) 8px; }
+.col__gran { margin: 0; font: 400 clamp(3.25rem, 10vh, 8rem)/.95 var(--titulos); text-transform: uppercase; transform-origin: 0 100%; overflow-wrap: anywhere; }
+/* La barra queda debajo de la cabecera (sticky); cuando la cabecera se esconde sube con ella (transform, solo con la barra ya pegada) */
+.col__cab { position: sticky; top: var(--tope-alto); z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 0 var(--pad); background: var(--fondo); border-bottom: 1px solid var(--banda); }
+.col__min { display: none; font-size: .875rem; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.col__filtro { margin-left: auto; }
+.col__lista { padding-top: 4px; }
+@media (prefers-reduced-motion: no-preference) { .col__cab { transition: transform .4s var(--ease); } html.oculta .col__cab { transform: translateY(calc(-1 * var(--tope-alto))); } }
+
+/* Ritmo de revista: cada 12 piezas, una foto de modelo que ocupa dos columnas (y dos filas en escritorio) y lleva a una pieza real */
+.ed { position: relative; grid-column: 1 / -1; aspect-ratio: 3 / 4; overflow: hidden; overflow: clip; background: #2A2A2A; }
+.ed a { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 16px; color: #fff; text-decoration: none; }
+.ed a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, 0) 55%); }
+.ed img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.ed a { isolation: isolate; }
+.ed__t { font-size: .875rem; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); }
+.ed a:focus-visible { outline-color: #fff; outline-offset: -6px; }
+@media (hover: hover) { .ed a:hover { color: #fff; } }
+@media (min-width: 900px) { .ed { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }
+
+/* =====================================================================================================
+   MOVIMIENTO (b3): de scroll, solo con soporte y sin prefers-reduced-motion: reduce. Las piezas que ya se ven al cargar quedan reveladas
+   (la primera fila no se anima, para no demorar el LCP).
+   ===================================================================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes gran-sale { from { transform: scale(1); opacity: 1; } to { transform: scale(.3) translateY(-12px); opacity: 0; } }
+    @keyframes min-entra { from { opacity: 0; } to { opacity: 1; } }
+    .col__gran { animation: gran-sale linear both; animation-timeline: scroll(root); animation-range: 0px 160px; }
+    .col__min { display: block; animation: min-entra linear both; animation-timeline: scroll(root); animation-range: 100px 190px; }
+
+    @keyframes revela { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+    .col__lista .celda, .col__lista .ed { view-timeline: --c block; animation: revela linear both; animation-timeline: --c; animation-range: entry 0% entry 55%; }
+    @media (min-width: 900px) {
+      .col__lista > :nth-child(4n+2) { animation-range: entry 6% entry 61%; }
+      .col__lista > :nth-child(4n+3) { animation-range: entry 12% entry 67%; }
+      .col__lista > :nth-child(4n+4) { animation-range: entry 18% entry 73%; }
+    }
+  }
+}

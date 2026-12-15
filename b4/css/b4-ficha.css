@@ -1,0 +1,108 @@
+/* Lara Casa · propuesta b2: la ficha (solo producto.html). Escritorio: foto grande a la izquierda con miniaturas en columna, panel a la derecha.
+   Móvil: galería que se desliza de costado con el número de foto. Apaisado corto: dos columnas. */
+.ficha { max-width: var(--max); margin-inline: auto; }
+.ficha .miga { padding-bottom: 0; }
+.ficha__in { display: grid; gap: 16px; }
+.gal { position: relative; display: grid; }
+.gal__vista { position: relative; min-width: 0; }
+.gal__lista { display: flex; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; aspect-ratio: 4 / 5; max-height: 56vh; max-height: 56svh; background: linear-gradient(#E6E6E6, #F7F7F7); }
+.gal__lista::-webkit-scrollbar { display: none; }
+.gal__li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.gal__li img { width: 100%; height: 100%; object-fit: cover; }
+.gal__li--obj img { object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.03); }
+.gal__n { position: absolute; left: 12px; bottom: 12px; padding: 2px 10px; background: #fff; color: var(--tinta); font-size: .875rem; font-variant-numeric: tabular-nums; letter-spacing: var(--esp); }
+.gal__min { display: none; }
+.gal__min button { display: block; width: 56px; aspect-ratio: 4 / 5; padding: 0; background: linear-gradient(#E6E6E6, #F7F7F7); border: 1px solid transparent; }
+.gal__min img { width: 100%; height: 100%; object-fit: cover; }
+.gal__min .obj img { object-fit: contain; mix-blend-mode: multiply; }
+.gal__min button[aria-current="true"] { border-color: var(--tinta); }
+.ficha__panel { padding: 8px var(--pad) 40px; }
+.ficha__nom { margin: 0; font-size: 1rem; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); line-height: 1.3; }
+.ficha__cat { padding-top: 4px; color: var(--suave); text-transform: uppercase; letter-spacing: var(--esp); font-size: .875rem; }
+.ficha__precio { padding-top: 12px; font-size: 1rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ficha__precio s { margin-left: .5em; font-weight: 400; color: var(--suave); }
+.ficha__precio .rebaja { color: var(--oferta); }
+.ficha__sub { color: var(--suave); font-size: .875rem; }
+.ficha__rot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 20px 0 8px; font-size: .875rem; text-transform: uppercase; letter-spacing: var(--esp); }
+.ficha__rot a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; text-decoration: underline; text-underline-offset: .4em; }
+.ficha .talles { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; padding-bottom: 4px; }   /* los 7 talles en una fila desde 375 px (a 390 quedaba el 42 solo abajo) */
+.ficha .talle { min-width: 44px; min-height: 48px; }
+.ficha__calce { padding: 8px 0 0; color: var(--suave); font-size: .875rem; line-height: 1.5; }
+.ficha__msg { min-height: 1.6em; padding: 8px 0 0; font-size: .875rem; color: var(--suave); text-transform: none; letter-spacing: .02em; }
+.ficha__aviso { display: grid; gap: 8px; padding-top: 12px; }
+.ficha__aviso .novedades__c { gap: 8px; }
+.ficha__comprar { padding-top: 8px; }
+.ficha__cuotas { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--banda); font-size: .875rem; line-height: 1.5; text-align: center; text-transform: none; letter-spacing: .02em; }
+.acordeon { margin-top: 20px; border-top: 1px solid var(--banda); }
+.acordeon details { border-bottom: 1px solid var(--banda); }
+.acordeon summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; list-style: none; font-size: .875rem; font-weight: 500; text-transform: uppercase; letter-spacing: var(--esp); }
+.acordeon summary::-webkit-details-marker { display: none; }
+.acordeon summary::after { content: "+"; font-size: 1.25rem; font-weight: 400; }
+.acordeon details[open] summary::after { content: "−"; content: "−" / ""; }
+.acordeon__c { padding: 0 0 20px; font-size: .9375rem; line-height: 1.65; }
+.acordeon__c p + p { padding-top: 8px; }
+.rel { padding: clamp(48px, 7vw, 96px) 4px 0; }
+.rel .mira__t { padding-inline: var(--pad); }
+@media (min-width: 900px) { .rel { padding-bottom: clamp(48px, 5vw, 80px); } }   /* aire antes del pie */
+@media (min-width: 900px) {
+  .ficha__in { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 120px); align-items: start; padding-top: 8px; }
+  .gal { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding-left: var(--pad); }
+  .gal__min { display: grid; align-content: start; gap: 8px; }
+  .gal__min button { width: 100%; }
+  .gal__lista { max-height: none; }
+  .gal__n { display: none; }
+  .ficha__panel { position: sticky; top: calc(var(--anuncio-alto) + var(--cab-alto) + 16px); max-width: 480px; padding: 8px var(--pad) 40px 0; }
+}
+/* Apaisado corto: la ficha va en dos columnas y la foto toma el alto de la pantalla */
+@media (orientation: landscape) and (min-width: 640px) and (max-width: 899px) and (max-height: 600px) {   /* b4: hasta 899 px; en una compu de 1366x600 las fotos apiladas se salían de la lista y tapaban el pie */
+  .gal { position: sticky; top: calc(var(--anuncio-alto) + var(--cab-alto) + 8px); }   /* la foto acompaña mientras se lee el panel (abajo quedaba un hueco blanco) */
+  .ficha__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .gal__lista { aspect-ratio: auto; height: calc(100vh - var(--anuncio-alto) - var(--cab-alto) - 16px); height: calc(100svh - var(--anuncio-alto) - var(--cab-alto) - 16px); max-height: none; }
+  .ficha__panel { position: static; }
+}
+/* Desde 1700 px la composición se limita y se centra */
+@media (min-width: 1700px) { .ficha__in, .ficha .miga, .ficha .ficha__gran { max-width: 1600px; margin-inline: auto; } }   /* b4: migas y nombre alineados con la foto */
+
+/* =====================================================================================================
+   b3: nombre grande en Anton arriba; en escritorio, columna de fotos grandes apiladas (sin miniaturas) con parallax leve;
+   en el celular, la galería horizontal de siempre y el botón de compra fijo abajo (solo si el real no está a la vista).
+   La compra (nombre, precio, talle y botón) no lleva ningún efecto.
+   ===================================================================================================== */
+.ficha__gran { margin: 0; padding: 4px var(--pad) 12px; font: 400 clamp(2.5rem, 1.5rem + 4vw, 6.5rem)/.95 var(--titulos); text-transform: uppercase; overflow-wrap: anywhere; }
+.ficha .gal__lista { max-height: 50vh; max-height: 50svh; }
+@media (max-width: 899px) { .ficha__nom { display: none; } .ficha { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+.fija { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 8px var(--pad) calc(8px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid var(--banda); }
+.fija__b { margin: 0; justify-content: space-between; }
+.fija__p { font-weight: 400; letter-spacing: .02em; text-transform: none; font-variant-numeric: tabular-nums; }
+@media (max-width: 379px) { .fija__b { padding-inline: 12px; gap: 8px; letter-spacing: .03em; } .fija__b > span { white-space: nowrap; } }   /* a 320 px "Agregar al carrito" se partía en dos */
+@media (min-width: 900px) {
+  .gal { grid-template-columns: minmax(0, 1fr); }
+  .gal__min { display: none; }
+  .ficha .gal__lista { display: grid; gap: 4px; overflow: visible; scroll-snap-type: none; aspect-ratio: auto; max-height: none; background: none; }
+  .gal__li { position: relative; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; background: linear-gradient(#E6E6E6, #F7F7F7); }
+  .gal__li--obj { aspect-ratio: 1; }
+  .gal__li img { position: absolute; inset: 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Botón de compra fijo (solo celular y tablet vertical): sin estado de JS. Entra cuando el botón real sale por arriba de la pantalla y se va cuando entra el pie. */
+    @keyframes fija-pasa { 0% { translate: 0 100%; visibility: hidden; } 55% { translate: 0 45%; visibility: visible; } 100% { translate: 0 0; visibility: visible; } }   /* visibility: fuera de pantalla no recibe foco con Tab */
+    @keyframes fija-pie { 0% { opacity: 1; visibility: visible; } 98% { visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+    @media (max-width: 899px) and (not ((orientation: landscape) and (max-height: 600px))) {
+      body { timeline-scope: --compra, --pie; }
+      .ficha__comprar { view-timeline: --compra block; }
+      .pie { view-timeline: --pie block; view-timeline-inset: 0px; }   /* b4: sin esto toma el scroll-padding-bottom de 96 px y el botón recién se iba con el pie ya a la vista */
+      .fija { display: block; translate: 0 100%; animation: fija-pasa linear both, fija-pie linear both; animation-timeline: --compra, --pie; animation-range: exit 0% exit 100%, entry -96px entry 0%;   /* b4: se va antes de que el pie pase por debajo (quedaba semitransparente encima del email) */ }
+      .fija:focus-within { translate: 0 0; animation: none; visibility: visible; }   /* b4: con el foco adentro el botón queda entero y quieto (llegaba a medio animar con Tab) */
+      html { scroll-padding-bottom: 96px; }   /* un enfoque no queda tapado por el botón fijo */
+    }
+    @keyframes nombre-corre { from { translate: 0 0; } to { translate: -22vw 0; } }
+    .ficha__gran { animation: nombre-corre linear both; animation-timeline: scroll(root); animation-range: 0px 420px; }
+    @media (min-width: 900px) {
+      .gal__li { view-timeline: --g block; }
+      .gal__li img { scale: 1.1; animation: par-g linear both; animation-timeline: --g; animation-range: cover 0% cover 100%; }
+      @keyframes par-g { from { translate: 0 -4%; } to { translate: 0 4%; } }
+    }
+  }
+}
+@media (orientation: landscape) and (min-width: 640px) and (max-height: 600px) { .ficha .gal__lista { max-height: none; } }
