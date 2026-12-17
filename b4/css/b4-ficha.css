@@ -24,9 +24,12 @@
 .ficha__precio .rebaja { color: var(--oferta); }
 .ficha__sub { color: var(--suave); font-size: .875rem; }
 .ficha__rot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 20px 0 8px; font-size: .875rem; text-transform: uppercase; letter-spacing: var(--esp); }
+.ficha__rot a[hidden] { display: none; }
 .ficha__rot a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; text-decoration: underline; text-underline-offset: .4em; }
-.ficha .talles { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; padding-bottom: 4px; }   /* los 7 talles en una fila desde 375 px (a 390 quedaba el 42 solo abajo) */
-.ficha .talle { min-width: 44px; min-height: 48px; }
+.ficha .talles { display: flex; flex-wrap: wrap; gap: 4px; padding-bottom: 4px; }   /* flex: con números reparten el ancho (7 talles en una fila desde 375 px); con nombres ("Negro cuero") cada uno crece a lo que necesita y baja de renglón */
+.ficha .talle { flex: 1 1 44px; min-height: 48px; padding: 0 4px; white-space: nowrap; }   /* 7 números caben desde 375 px (7×44 + 6×4) */
+.ficha .talles--op { gap: 6px; }
+.ficha .talles--op .talle { min-width: min-content; padding: 0 16px; }   /* opciones por nombre: cada una con el ancho de su texto */
 .ficha__calce { padding: 8px 0 0; color: var(--suave); font-size: .875rem; line-height: 1.5; }
 .ficha__msg { min-height: 1.6em; padding: 8px 0 0; font-size: .875rem; color: var(--suave); text-transform: none; letter-spacing: .02em; }
 .ficha__aviso { display: grid; gap: 8px; padding-top: 12px; }
@@ -68,7 +71,7 @@
    en el celular, la galería horizontal de siempre y el botón de compra fijo abajo (solo si el real no está a la vista).
    La compra (nombre, precio, talle y botón) no lleva ningún efecto.
    ===================================================================================================== */
-.ficha__gran { margin: 0; padding: 4px var(--pad) 12px; font: 400 clamp(2.5rem, 1.5rem + 4vw, 6.5rem)/.95 var(--titulos); text-transform: uppercase; overflow-wrap: anywhere; }
+.ficha__gran { margin: 0; padding: .14em var(--pad) var(--aire-t); font: 400 clamp(2.5rem, 1.5rem + 4vw, 6.5rem)/calc(var(--lh-t-tilde) + .05) var(--titulos); text-transform: uppercase; overflow-wrap: break-word; }
 .ficha .gal__lista { max-height: 50vh; max-height: 50svh; }
 @media (max-width: 899px) { .ficha__nom { display: none; } .ficha { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
 .fija { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 8px var(--pad) calc(8px + env(safe-area-inset-bottom)); background: var(--fondo); border-top: 1px solid var(--banda); }

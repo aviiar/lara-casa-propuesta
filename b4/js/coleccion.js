@@ -70,7 +70,7 @@
   }
   function nombreLista() {
     if (E.q) return 'Resultados para «' + E.q + '»';
-    return (E.cat ? NOMBRES[E.cat] : 'Todo') + (E.g && E.cat !== E.g ? ' · ' + NOMBRES[E.g] : '');
+    return (E.cat ? NOMBRES[E.cat] : 'Todo') + (E.g && E.cat !== E.g ? '\u00A0· ' + NOMBRES[E.g] : '');
   }
   function totalTienda() {
     if (E.q || (E.g && E.cat && E.cat !== E.g)) return 0;
@@ -97,16 +97,18 @@
   function pintar(nuevas) {
     var res = ordenar(filtrar(base())), n = res.length, shown = res.slice(0, visibles), tt = totalTienda(), nombre = nombreLista(), antes = visibles - PAGINA;
     tit.textContent = nombre + (tt ? ' (' + tt + ')' : '');
+    tit.toggleAttribute('data-q', !!E.q);   /* búsqueda: título con su propio tamaño */
     if (titMin) titMin.textContent = nombre;
     miga.textContent = nombre;
     document.title = nombre + ' | Lara Casa';
-    cuenta.textContent = (n === D.productos.length ? 'Las ' + n + ' piezas de esta muestra' : n + (n === 1 ? ' pieza' : ' piezas') + ' de las ' + D.productos.length + ' de esta muestra') + ' (la tienda tiene ' + D.totalCatalogo + ')';   /* b4: decía "24 piezas en esta muestra de 24" */
+    cuenta.textContent = E.q ? n + (n === 1 ? ' pieza' : ' piezas') + ' en esta muestra (la tienda tiene ' + D.totalCatalogo + ' en total)' : (n === D.productos.length ? 'Las ' + n + ' piezas de esta muestra' : n + (n === 1 ? ' pieza' : ' piezas') + ' de las ' + D.productos.length + ' de esta muestra') + ' (la tienda tiene ' + D.totalCatalogo + ')';   /* b4: decía "24 piezas en esta muestra de 24" */
     T.pintarGrilla(ul, shown, true);
     editoriales(shown);
     ul.hidden = !n;
     if (!nuevas && n && T.entrada) T.entrada(ul);   /* b4: al entrar y al cambiar de categoría o filtro, las primeras 8 que se ven entran escalonadas */
     ul.hidden = !n;
     vacio.hidden = n > 0;
+    if (!n) { var vp = $$('p', vacio); vp[0].textContent = E.q ? 'No encontramos «' + E.q + '»' : 'No hay piezas con esos filtros'; vp[1].textContent = E.q ? 'Probá con otra palabra.' : 'Probá con otro talle o quitá algún filtro.'; }
     mas.hidden = n - shown.length <= 0;
     masT.textContent = 'Viendo ' + shown.length + ' de ' + n;
     mira.hidden = n >= 4;

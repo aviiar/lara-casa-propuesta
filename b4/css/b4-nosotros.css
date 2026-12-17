@@ -7,8 +7,8 @@ main.nos { padding-top: var(--anuncio-alto); }
 .nos__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform-origin: 50% 30%; }
 /* Velo solo detrás de la cabecera (degradé de arriba hacia abajo, para los enlaces blancos) y otro abajo (para el título) */
 .nos__hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 150px; z-index: 1; background: linear-gradient(rgba(0, 0, 0, .66), rgba(0, 0, 0, .38) 55%, rgba(0, 0, 0, 0)); pointer-events: none; }
-.nos__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .45)); pointer-events: none; }
-.nos__t { position: absolute; left: 0; right: 0; bottom: 6%; z-index: 1; margin: 0; padding: 0 var(--pad); font: 400 clamp(4.5rem, 1rem + 17vw, 17rem)/.9 var(--titulos); text-align: center; text-transform: uppercase; color: rgba(255, 255, 255, .86); }
+.nos__hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .55)); pointer-events: none; }
+.nos__t { position: absolute; left: 0; right: 0; bottom: 6%; z-index: 1; margin: 0; padding: 0 var(--pad); font: 400 clamp(4.5rem, 1rem + 17vw, 17rem)/.9 var(--titulos); text-align: center; text-transform: uppercase; color: rgba(255, 255, 255, .92); }
 /* La banda toma el rojo de la cartera de las fotos del tríptico; texto blanco (8,01:1). El párrafo es grande (24 px o más: objetivo 3:1) */
 .nos__banda { display: grid; justify-items: center; gap: 32px; padding: clamp(72px, 10vw, 160px) var(--pad); background: #9E1B16; color: #fff; text-align: center; }
 .nos__banda img { width: min(60vw, 460px); height: auto; }

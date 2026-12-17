@@ -28,21 +28,23 @@ main.inicio { padding-top: var(--anuncio-alto); }
 /* Escritorio: el sillón rojo ocupa del 29 al 44 % del alto de la foto: el centro del logo va a .35 del alto de la portada + 1,1 vw */
 @media (min-width: 700px) { .portada__marca { left: 50%; top: calc(.24 * (100vh - var(--anuncio-alto)) + 1.1vw); top: calc(.24 * (100svh - var(--anuncio-alto)) + 1.1vw); } .portada__marca img { width: min(34vw, 800px); } .portada__marca { --dx: -25vw; --dy: calc(var(--cab-alto) / 2 - (.24 * var(--P) + 1.1vw)); } }
 @media (min-width: 700px) and (max-aspect-ratio: 4/3) { .portada__marca { top: 26%; --dy: calc(var(--cab-alto) / 2 - .26 * var(--P)); } }
-@media (min-width: 1440px) { .portada__marca { --s: .26; } }
+@media (min-width: 90em) { .portada__marca { --s: .26; } }
 @media (min-width: 1920px) { .portada__marca { --s: .2; } }
 .portada__ir { position: absolute; right: var(--pad); bottom: 12px; z-index: 2; font-size: 1rem; }
-.portada__ir a { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; padding: 0 4px; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; color: #fff; }
+.portada__ir a { display: inline-flex; align-items: center; gap: .6em; min-height: 48px; padding: 0 24px; border: 1px solid #fff; background: rgba(0, 0, 0, .28); text-decoration: none; text-transform: uppercase; letter-spacing: var(--esp); font-size: .875rem; color: #fff; }   /* M-02: etiqueta con borde fino; el velo propio no depende de la foto */
+.portada__ir a span { display: inline-block; }
 .portada__ir a:focus-visible { outline-color: #fff; }
-@media (hover: hover) { .portada__ir a:hover { color: #fff; text-decoration-thickness: 3px; } }
+@media (hover: hover) { .portada__ir a:hover { color: #fff; background: rgba(0, 0, 0, .5); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .portada__ir a span { transition: transform .2s var(--ease); } .portada__ir a:hover span { transform: translateX(4px); } }
 
 /* ---------- Franja tipográfica: Anton enorme, blanco sobre el rojo de la marca (#9E1B16, 8,01:1). Decorativa: el texto real está en el sr-only ---------- */
 .franja { overflow: hidden; overflow: clip; padding: clamp(12px, 2vw, 32px) 0; background: #9E1B16; color: #fff; }
-.franja__l { display: block; width: max-content; font: 400 clamp(4.5rem, 15vw, 16rem)/.98 var(--titulos); text-transform: uppercase; white-space: nowrap; }
-.franja__l--b { color: transparent; -webkit-text-stroke: 2px #fff; transform: translateX(-20%); }
+.franja__l { display: block; width: max-content; font: 400 clamp(4.5rem, 15vw, 16rem)/1.12 var(--titulos); text-transform: uppercase; white-space: nowrap; }
+.franja__l--b { color: transparent; -webkit-text-stroke: max(1.5px, .02em) #fff; transform: translateX(-32%); }   /* contorno proporcional y desfase: "BOTAS" no cae justo bajo "SANDALIAS" */
 
 /* ---------- Mujer: tres celdas altas, 4 px entre ellas ---------- */
 .bloque { max-width: var(--max); margin-inline: auto; }
-.bloque__cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 var(--pad) clamp(16px, 2vw, 28px); }
+.bloque__cab { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 16px; padding: 0 var(--pad) clamp(16px, 2vw, 28px); }
 .bloque__ns { padding: 16px var(--pad); }
 .celdas { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--suave) transparent; padding-bottom: 4px; }
 .celdas .celda { flex: 0 0 66%; scroll-snap-align: start; }
@@ -53,10 +55,11 @@ main.inicio { padding-top: var(--anuncio-alto); }
 .bloque + .bloque, .franja + .bloque { margin-top: clamp(64px, 9vw, 140px); }   /* el texto "Botas, borcegos y sandalias" que iba después de la franja se sacó el 2026-12-15 */
 
 /* ---------- Fila de borcegos: carrusel nativo (con movimiento queda fijada y se desliza con el scroll) ---------- */
-.carril { --cw: clamp(220px, 62vw, 300px); max-width: var(--max); margin-inline: auto; padding-top: clamp(48px, 7vw, 100px); margin-bottom: clamp(48px, 5vw, 80px); }
+.carril { --cw: clamp(240px, 74vw, 320px); max-width: var(--max); margin-inline: auto; padding-top: clamp(48px, 7vw, 100px); margin-bottom: clamp(48px, 5vw, 80px); }
+@media (max-height: 620px) { .carril { --cw: clamp(220px, 62vw, 300px); } }   /* pantalla baja (320×568): la card grande no entra en la altura fijada */
 @media (min-width: 700px) { .carril { --cw: clamp(220px, min(30vw, (100vh - 240px) * .75), 440px); } }
 @supports (height: 100svh) { @media (min-width: 700px) { .carril { --cw: clamp(220px, min(30vw, (100svh - 240px) * .75), 440px); } } }
-.carril__cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 var(--pad) clamp(16px, 2vw, 28px); }
+.carril__cab { display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 16px; padding: 0 var(--pad) clamp(16px, 2vw, 28px); }
 .carril .carril__riel { display: flex; grid-template-columns: none; overflow-x: auto; padding: 0 4px 4px; }
 .carril .carril__riel .celda { flex: 0 0 var(--cw); scroll-snap-align: start; }
 @media (min-width: 900px) { .carril .carril__riel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; padding: 0; } }   /* b4: sin la fila fijada (movimiento reducido o pantalla baja), en compu van las 6 en dos filas de 3 como Mujer y Hombre: sin cards cortadas en el borde */
@@ -103,6 +106,9 @@ main.inicio { padding-top: var(--anuncio-alto); }
       .bloque .celda:nth-child(2) { animation-range: entry 15% entry 100%; }
       .bloque .celda:nth-child(3) { animation-range: entry 30% entry 100%; }
     }
+    /* Los títulos de sección entran con la misma máscara que las cards (de abajo hacia arriba); el margen negativo no corta las tildes de Anton */
+    @keyframes revela-t { from { clip-path: inset(100% -.1em -.3em -.1em); } to { clip-path: inset(-.3em -.1em -.3em -.1em); } }
+    .bloque__cab .titulo, .carril__cab .titulo { animation: revela-t linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     /* b4: en la home la entrada de las cards de Mujer y Hombre va al doble de tiempo que en el listado, al ritmo calmo de la portada */
     .bloque .celda.ent .pieza__media { animation-duration: .6s; animation-delay: calc(var(--k, 0) * 120ms); }
     .bloque .celda.ent .pieza__img, .bloque .celda.ent .pieza__piso { animation-duration: .84s; animation-delay: calc(var(--k, 0) * 120ms); }

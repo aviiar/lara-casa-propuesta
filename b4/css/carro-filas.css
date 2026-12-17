@@ -20,12 +20,12 @@
 .fila__et [data-i] { display: none; }
 .fila__ag { color: var(--tinta); font-weight: 500; }
 .fila__nom { font-weight: 500; font-size: .875rem; letter-spacing: var(--esp); text-decoration: none; overflow-wrap: anywhere; }
-.fila__precio { font-weight: 400; font-size: .875rem; letter-spacing: .02em; white-space: nowrap; }
+.fila__precio { font-variant-numeric: tabular-nums lining-nums; font-weight: 400; font-size: .875rem; letter-spacing: .02em; white-space: nowrap; }
 .fila__talle { display: flex; align-items: center; gap: 8px; color: var(--suave); }
 .fila__o { display: none; }
 .fila:has([data-p][aria-disabled="true"]) .fila__talle::after { content: "· todo el stock"; }
 .fila__q { text-transform: uppercase; letter-spacing: var(--esp); font-weight: 500; display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin-top: 4px; font-size: .875rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
-@media (min-width: 480px) { .fila__precio { position: absolute; top: 20px; right: 0; } }
+@media (min-width: 480px) { .fila__precio { position: absolute; top: calc(20px + 1.5em + 2px); right: 0; } }   /* a la altura del nombre: debajo de la línea de la etiqueta (.fila__et, 1,5em) */
 @media (hover: hover) {
   .cta:hover { background: #000; color: var(--fondo); }
   .fila__nom:hover { color: inherit; }

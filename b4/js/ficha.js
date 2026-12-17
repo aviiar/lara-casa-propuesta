@@ -68,18 +68,20 @@
   /* ---------- Talles ---------- */
   var libres = function () { return p.talles.filter(function (t) { return T.stockDe(t) > 0; }); };
   var rot = T.rotulos(p), box = $('[data-talles]'), msg = $('[data-msg]'), compra = $('[data-comprar]'), avisar = $('[data-avisar]'), form = $('[data-aviso]'), sel = $('[data-selector]');
+  var num = p.talles.some(function (t) { return /\d/.test(t[0]); });   /* accesorios: opciones por nombre, sin talle ni guía */
+  if (!num) { $('#t-talle').textContent = 'Opción'; $('[data-talles]').classList.add('talles--op'); var gt = $('.ficha__rot a'); if (gt) gt.hidden = true; }
   var todos = !libres().length;
   sel.hidden = todos; compra.hidden = todos; avisar.hidden = !todos;
   box.innerHTML = p.talles.map(function (t, k) {
     var n = t[0] || 'Único', s = T.stockDe(t);
-    return '<button type="button" class="talle" data-k="' + k + '" aria-pressed="false"' + (s ? '' : ' data-ago="1"') + ' aria-label="Talle ' + esc(n) + (s ? ', disponible' : ', agotado. Tocá para pedir aviso') + '">' + esc(rot[k]) + '</button>';
+    return '<button type="button" class="talle" data-k="' + k + '" aria-pressed="false"' + (s ? '' : ' data-ago="1"') + ' aria-label="' + (num ? 'Talle ' : 'Opción ') + esc(n) + (s ? ', disponible' : ', agotado. Tocá para pedir aviso') + '">' + esc(rot[k]) + '</button>';
   }).join('');
   function elegir(b) {
     $$('.talle', box).forEach(function (t) { t.setAttribute('aria-pressed', t === b ? 'true' : 'false'); });
     talleSel = +b.dataset.k;
     var ago = b.hasAttribute('data-ago');
     compra.hidden = ago; avisar.hidden = !ago; form.hidden = true;
-    T.poner(msg, ago ? 'El talle ' + (p.talles[talleSel][0]) + ' está agotado.' : '');
+    T.poner(msg, ago ? (num ? 'El talle ' : 'La opción ') + (p.talles[talleSel][0]) + ' está agotada.' : '');
   }
   box.addEventListener('click', function (e) { var b = e.target.closest('.talle'); if (b) elegir(b); });
   avisar.addEventListener('click', function () { form.hidden = false; $('input', form).focus(); });
