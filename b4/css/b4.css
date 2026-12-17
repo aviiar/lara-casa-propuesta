@@ -149,6 +149,7 @@ input, textarea { caret-color: var(--oferta); }
 .cab__nav li.abre > .mega { visibility: visible; opacity: 1; pointer-events: auto; }
 .cab__nav li:has(:focus-visible) > .mega { visibility: visible; opacity: 1; pointer-events: auto; }   /* aparte: sin :has() se descartaría también la de arriba */
 .mega::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; }   /* puente: el mouse no pierde el panel al cruzar el borde de la cabecera */
+.mega::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; height: 100dvh; background: rgba(0, 0, 0, .22); pointer-events: none; }   /* velo bajo el panel abierto (2026-12-17): lo que queda debajo se lee como fondo y no como texto cortado (en la colección el panel terminaba en la mitad de FILTRO); no toma el mouse, así que el panel se cierra como antes */
 .cab__nav.cierra li > .mega { visibility: hidden; opacity: 0; pointer-events: none; }
 @media (hover: hover) { .cab__acc:hover, .cab__nav a:hover, .cab__menu:hover { color: var(--suave); } .tope--foto:not(.baja) .cab a:hover, .tope--foto:not(.baja) .cab button:hover { color: #fff; opacity: .75; } }
 @media (min-width: 90em) and (hover: hover) {
